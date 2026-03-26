@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  # 🔴 REDIS
+  redis:
+    image: redis:7
+    container_name: redis-pos
+    ports:
+      - "6379:6379"
+    restart: always
+
+  # 🟡 RABBITMQ
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq-pos
+    hostname: rabbit
+    ports:
+      - "5672:5672"     # app connect
+      - "15672:15672"   # web UI
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    restart: always
+
+  # 🔵 MYSQL (OPTIONAL - nếu bạn muốn chạy DB bằng docker)
+  mysql:
+    image: mysql:8
+    container_name: mysql-pos
+    environment:
+      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_DATABASE: pos_system
+    ports:
+      - "3306:3306"
+    restart: always

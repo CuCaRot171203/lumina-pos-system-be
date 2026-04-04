@@ -1,8 +1,8 @@
-package com.pos_system.api.controllers;
+package com.pos_system.api.controllers.user;
 
 
 import com.pos_system.core.entities.User;
-import com.pos_system.core.services.UserService;
+import com.pos_system.core.services.user.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 

@@ -1,7 +1,7 @@
-package com.pos_system.api.controllers;
+package com.pos_system.api.controllers.user;
 
 import com.pos_system.core.dtos.user.AssignRoleRequest;
-import com.pos_system.core.services.UserRoleService;
+import com.pos_system.core.services.role.UserRoleService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 

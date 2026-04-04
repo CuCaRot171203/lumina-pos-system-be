@@ -1,4 +1,4 @@
-package com.pos_system.core.services;
+package com.pos_system.core.services.user;
 
 import com.pos_system.core.entities.User;
 import com.pos_system.infrastructure.repositories.user.IUserRepository;

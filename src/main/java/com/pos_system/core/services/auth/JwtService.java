@@ -1,7 +1,8 @@
-package com.pos_system.core.services;
+package com.pos_system.core.services.auth;
 
 import java.security.Key;
 import java.util.Date;
+import java.util.List;
 
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
@@ -23,13 +24,24 @@ public class JwtService {
      * @param: username
      * @return: JWT string
      */
-    public String generateAccessToken(String username) {
+    public String generateAccessToken(String username, List<String> roles) {
         return Jwts.builder()
                 .setSubject(username)
+                .claim("roles", roles)
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60))
                 .signWith(getKey())
                 .compact();
+    }
+
+    public List<String> extractRoles(String token) {
+        Claims claims = Jwts.parserBuilder()
+                .setSigningKey(getKey())
+                .build()
+                .parseClaimsJws(token)
+                .getBody();
+
+        return claims.get("roles", List.class);
     }
 
     /*

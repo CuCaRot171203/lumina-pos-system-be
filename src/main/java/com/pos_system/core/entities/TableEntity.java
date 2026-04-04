@@ -13,5 +13,5 @@ public class TableEntity {
     private Long id;
 
     private String name;
-    private String status;
+    private Integer status;
 }

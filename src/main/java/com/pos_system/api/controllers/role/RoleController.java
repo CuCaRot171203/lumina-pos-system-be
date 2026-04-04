@@ -1,7 +1,7 @@
-package com.pos_system.api.controllers;
+package com.pos_system.api.controllers.role;
 
 import com.pos_system.core.entities.Role;
-import com.pos_system.core.services.RoleService;
+import com.pos_system.core.services.role.RoleService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 

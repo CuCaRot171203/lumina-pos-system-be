@@ -7,4 +7,5 @@ import com.pos_system.infrastructure.repositories.BaseRepository;
 
 public interface IUserRepository extends BaseRepository<User, Long> {
 	Optional<User> findByUsername(String username);
+    Optional<User> findByEmail(String email);
 }

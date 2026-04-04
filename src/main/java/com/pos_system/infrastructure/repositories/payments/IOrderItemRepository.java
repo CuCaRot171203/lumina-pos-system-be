@@ -10,14 +10,14 @@ import java.util.List;
 public interface IOrderItemRepository extends JpaRepository<OrderItem, Long> {
     @Query("""
         SELECT new com.pos_system.core.dtos.dashboard.TopProductDTO(
-            p.id, p.name, SUM(oi.quantity)
-        )
-        FROM OrderItem oi
-        JOIN Product p ON oi.productId = p.id
-        GROUP BY p.id, p.name
-        ORDER BY SUM(oi.quantity) DESC
+                        p.id, p.name, SUM(oi.quantity)
+                    )
+                    FROM OrderItem oi
+                    JOIN oi.product p
+                    GROUP BY p.id, p.name
+                    ORDER BY SUM(oi.quantity) DESC
     """)
     List<TopProductDTO> getTopProducts();
 
-    List<OrderItem> findByOrderId(Long orderId);
+    List<OrderItem> findByOrder_Id(Long orderId);
 }

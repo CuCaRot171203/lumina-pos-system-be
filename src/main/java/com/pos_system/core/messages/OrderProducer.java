@@ -13,7 +13,7 @@ public class OrderProducer {
     public void sendOrderCreated(OrderMessage message) {
         rabbitTemplate.convertAndSend(
                 RabbitMQConfig.EXCHANGE,
-                RabbitMQConfig.ROUTING_KEY,
+                RabbitMQConfig.ORDER_ROUTING_KEY,
                 message
         );
     }

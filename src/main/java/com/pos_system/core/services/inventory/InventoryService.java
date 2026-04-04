@@ -26,7 +26,7 @@ public class InventoryService {
 
         // LOG
         InventoryLog log = new InventoryLog();
-        log.setProductId(product.getId());
+        log.setProduct(product);
         log.setChangeQuantity(request.getQuantity());
         log.setType("IMPORT");
         log.setCreatedAt(LocalDateTime.now());

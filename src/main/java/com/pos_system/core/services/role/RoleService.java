@@ -1,4 +1,4 @@
-package com.pos_system.core.services;
+package com.pos_system.core.services.role;
 
 import com.pos_system.core.entities.Role;
 import com.pos_system.infrastructure.repositories.user.IRoleRepository;

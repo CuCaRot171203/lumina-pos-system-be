@@ -13,8 +13,13 @@ public class Notification {
 
     private String message;
 
-    private Boolean isRead = false;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private User user;
 
     @Column(name = "created_at")
     private java.time.LocalDateTime createdAt;
+
+    @Column(name = "is_read")
+    private Boolean read;
 }
